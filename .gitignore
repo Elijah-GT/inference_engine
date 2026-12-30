@@ -1,0 +1,32 @@
+# Build directories
+build/
+out/
+.vs/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# CMake generated files
+*.o
+*.obj
+
+# Compiled executables
+*.exe
+*.out
+
+# Compiled libraries
+*.dll
+*.so
+*.lib
+*.a
+*.dylib
+
+# Debug files
+*.pdb
+*.ilk
+
+# OS files
+.DS_Store
+Thumb.db
