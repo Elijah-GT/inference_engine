@@ -1,5 +1,6 @@
 #include <iostream>
 #include "tensor.h"
+#include "activations.h"
 
 void printTensor(const Tensor& t) {
 	for (std::size_t i = 0; i < t.size(); ++i) {
@@ -10,16 +11,15 @@ void printTensor(const Tensor& t) {
 }
 
 int main() {
-	Tensor a({ 2, 3 });
-	Tensor b({ 2, 3 });
+	Tensor a({ 5 });
 
-	for (std::size_t i = 0; i < a.size(); ++i) {
-		a[i] = static_cast<float>(i + 1) * 2;
-		b[i] = static_cast<float>(i + 1);
-	}
+	a[0] = -3.0f;
+	a[1] = -1.0f;
+	a[2] = 0.0f;
+	a[3] = 1.0f;
+	a[4] = 3.0f;
 
-	printTensor(a + b);
-	printTensor(a - b);
-	printTensor(a * b);
-	printTensor(a / b);
+	printTensor(relu(a));
+	printTensor(sigmoid(a));
+	printTensor(tanh(a));
 }

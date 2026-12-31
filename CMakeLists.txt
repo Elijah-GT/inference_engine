@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(inference_engine
 	src/main.cpp
 	src/tensor.cpp
+	src/activations.cpp
 )
 
 target_include_directories(inference_engine PRIVATE
