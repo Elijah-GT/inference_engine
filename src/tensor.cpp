@@ -1,4 +1,5 @@
 #include "Tensor.h"
+#include <stdexcept>
 
 Tensor::Tensor(const std::vector<std::size_t>& dims) {
 	// Store dimensions
@@ -27,13 +28,25 @@ void Tensor::calculateStrides() {
 
 	for (std::size_t i = shape.size() - 1; i > 0; --i) {
 		strides[i - 1] = strides[i] * shape[i];
-	};
+	}
 }
 
-std::size_t Tensor::calculateIndex(const std::vector<size_t>& indices) const {
+std::size_t Tensor::calculateIndex(const std::vector<std::size_t>& indices) const {
+	if (indices.size() != shape.size()) {
+		throw std::invalid_argument(
+			"Incorrect number of indices"
+		);
+	}
+
 	std::size_t index{ 0 };
 
 	for (std::size_t i = 0; i < indices.size(); ++i) {
+		if (indices[i] >= shape[i]) {
+			throw std::out_of_range(
+				"Tensor index out of bounds"
+			);
+		}
+
 		index += indices[i] * strides[i];
 	}
 
@@ -62,4 +75,75 @@ float& Tensor::operator()(const std::vector<std::size_t>& indices) {
 
 const float& Tensor::operator()(const std::vector<std::size_t>& indices) const{
 	return data[calculateIndex(indices)];
+}
+
+Tensor Tensor::operator+(const Tensor& other) const{
+	if (shape != other.shape) {
+		throw std::invalid_argument(
+			"Tensor shapes must match"
+		);
+	}
+
+	// Result must be same shape as original tensors so we define its dimensions based on their shape
+	Tensor result(shape); 
+	
+	for (std::size_t i = 0; i < data.size(); ++i) {
+		result.data[i] = data[i] + other.data[i];
+	}
+
+	return result;
+}
+
+Tensor Tensor::operator-(const Tensor& other) const {
+	if (shape != other.shape) {
+		throw std::invalid_argument(
+			"Tensor shapes must match"
+		);
+	}
+
+	// Result must be same shape as original tensors so we define its dimensions based on their shape
+	Tensor result(shape);
+
+	for (std::size_t i = 0; i < data.size(); ++i) {
+		result.data[i] = data[i] - other.data[i];
+	}
+
+	return result;
+}
+
+Tensor Tensor::operator*(const Tensor& other) const {
+	if (shape != other.shape) {
+		throw std::invalid_argument(
+			"Tensor shapes must match"
+		);
+	}
+
+	// Result must be same shape as original tensors so we define its dimensions based on their shape
+	Tensor result(shape);
+
+	for (std::size_t i = 0; i < data.size(); ++i) {
+		result.data[i] = data[i] * other.data[i];
+	}
+
+	return result;
+}
+
+Tensor Tensor::operator/(const Tensor& other) const {
+	if (shape != other.shape) {
+		throw std::invalid_argument(
+			"Tensor shapes must match"
+		);
+	}
+
+	// Result must be same shape as original tensors so we define its dimensions based on their shape
+	Tensor result(shape);
+
+	for (std::size_t i = 0; i < data.size(); ++i) {
+		if (other.data[i] == 0.0) {
+			throw std::domain_error("Division by zero");
+		}
+		result.data[i] = data[i] / other.data[i];
+	}
+
+	return result;
 }
