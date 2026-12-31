@@ -151,7 +151,7 @@ Tensor Tensor::operator/(const Tensor& other) const {
 }
 
 Tensor Tensor::matmul(const Tensor& other) const {
-	if (shape.size() != 2) {
+	if (shape.size() != 2 || other.shape.size() != 2) {
 		throw std::invalid_argument(
 			"Both Tensors must be two-dimensional"
 		);
