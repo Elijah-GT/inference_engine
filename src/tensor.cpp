@@ -140,9 +140,36 @@ Tensor Tensor::operator/(const Tensor& other) const {
 
 	for (std::size_t i = 0; i < data.size(); ++i) {
 		if (other.data[i] == 0.0) {
-			throw std::domain_error("Division by zero");
+			throw std::domain_error(
+				"Division by zero"
+			);
 		}
 		result.data[i] = data[i] / other.data[i];
+	}
+
+	return result;
+}
+
+Tensor Tensor::matmul(const Tensor& other) const {
+	if (shape.size() != 2) {
+		throw std::invalid_argument(
+			"Both Tensors must be two-dimensional"
+		);
+	}
+	
+	if (getShape()[1] != other.getShape()[0]) {
+		throw std::invalid_argument(
+			"Rows must = columns"
+		);
+	}
+	
+	Tensor result({shape[0], other.shape[1]});
+
+	for (std::size_t i = 0; i < result.shape[0]; ++i) {
+		for (std::size_t j = 0; j < result.shape[1]; ++j) {
+			for (std::size_t k = 0; k < getShape()[1]; ++k)
+				result({ i, j }) += (*this)({ i, k }) * other({ k, j });
+		}
 	}
 
 	return result;
