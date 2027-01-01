@@ -1,4 +1,5 @@
 #pragma once
+
 #include "tensor.h"
 
 Tensor relu(const Tensor& input);

@@ -9,7 +9,7 @@ add_executable(inference_engine
 	src/main.cpp
 	src/tensor.cpp
 	src/activations.cpp
-)
+ "include/ie/linear.h" "src/linear.cpp")
 
 target_include_directories(inference_engine PRIVATE
 	include/ie

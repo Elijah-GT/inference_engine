@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 
+// Performs relu activation function on an input layer
 Tensor relu(const Tensor& input) {
 	Tensor result(input.getShape());
 
@@ -12,6 +13,7 @@ Tensor relu(const Tensor& input) {
 	return result;
 }
 
+// Performs sigmoid activation function on an input layer
 Tensor sigmoid(const Tensor& input) {
 	Tensor result(input.getShape());
 
@@ -22,6 +24,7 @@ Tensor sigmoid(const Tensor& input) {
 	return result;
 }
 
+// Performs tanh activation function on an input layer
 Tensor tanh(const Tensor& input) {
 	Tensor result(input.getShape());
 
@@ -32,6 +35,7 @@ Tensor tanh(const Tensor& input) {
 	return result;
 }
 
+// Performs softmax activation function on an input layer
 Tensor softmax(const Tensor& input) {
 	Tensor result(input.getShape());
 
